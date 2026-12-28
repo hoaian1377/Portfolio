@@ -4,392 +4,560 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Hoai An | Backend Developer Portfolio</title>
+    <title>Lê Hoài Ân — Backend Developer (Python · Django)</title>
     <meta name="description"
-        content="Portfolio of Le Hoai An, an Information Technology student building backend services with Python, Django, Django REST Framework and SQL Server.">
+        content="Portfolio of Lê Hoài Ân, an Information Technology student building backend services with Python, Django, Django REST Framework and SQL Server.">
+    <meta name="theme-color" content="#07080d">
+    <meta property="og:title" content="Lê Hoài Ân — Backend Developer">
+    <meta property="og:description"
+        content="Backend services with Python, Django and SQL Server across three team projects.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c0e15'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='url(%23g)'%3EHA%3C/text%3E%3C/svg%3E">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">HA<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </nav>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <header class="hero" id="home">
-        <div class="hero-content">
-            <p class="greeting">Hello, I'm</p>
-            <h1 class="name">Lê Hoài Ân</h1>
-            <h2 class="title">Backend <span class="highlight">Developer</span></h2>
-            <p class="bio">
-                Information Technology student at University of Transport Ho Chi Minh City. I build backend
-                services with Python, Django and SQL Server, and have delivered backend work for three team
-                projects: a Flutter elder care app, a parking system with license plate recognition, and a
-                badminton court booking &amp; equipment store.
-            </p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary-btn">View Projects</a>
-                <a href="#contact" class="btn secondary-btn">Contact Me</a>
-            </div>
-
-            <div class="social-links">
-                <a href="https://github.com/hoaian1377" target="_blank" aria-label="GitHub"><i
-                        class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/%C3%A2n-ho%C3%A0i-3b2aaa32a/" target="_blank"
-                    aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="mailto:hoaianle14102005@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-        <div class="hero-graphic">
-            <div class="glass-card stat-card card-1">
-                <i class="fas fa-server"></i>
-                <div class="stat-info">
-                    <h3>Backend</h3>
-                    <p>Python · Django · DRF</p>
-                </div>
-            </div>
-            <div class="glass-card stat-card card-2">
-                <i class="fas fa-database"></i>
-                <div class="stat-info">
-                    <h3>SQL Server</h3>
-                    <p>Django ORM · ERD</p>
-                </div>
-            </div>
-            <div class="hero-blob"></div>
-        </div>
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav" id="nav">
+        <a href="#home" class="nav__logo" aria-label="Back to top">
+            <span class="nav__logo-mark">HA</span>
+            <span class="nav__logo-text">hoaian<span class="accent">.dev</span></span>
+        </a>
+        <nav class="nav__menu" id="navMenu" aria-label="Primary">
+            <a href="#about" class="nav__link">About</a>
+            <a href="#skills" class="nav__link">Skills</a>
+            <a href="#projects" class="nav__link">Projects</a>
+            <a href="#contact" class="nav__link">Contact</a>
+        </nav>
+        <a href="mailto:hoaianle14102005@gmail.com" class="btn btn--sm btn--ghost nav__cta">
+            <i class="fas fa-paper-plane"></i> Hire me
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+            <span></span><span></span>
+        </button>
     </header>
 
-    <!-- About Me Section -->
-    <section class="about-section" id="about">
-        <div class="section-header">
-            <h2>About <span class="highlight">Me</span></h2>
-            <p>Education, background and what I'm aiming for.</p>
+    <main>
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <span class="badge badge--status reveal"><span class="pulse"></span> Open to Backend Internship
+                        &amp; Fresher roles</span>
+                    <h1 class="hero__title reveal">
+                        Hi, I'm <span class="gradient-text">Lê Hoài Ân</span>
+                    </h1>
+                    <p class="hero__role reveal">
+                        Backend Developer <span class="sep">/</span>
+                        <span class="typed" id="typed" data-words='["Python & Django","REST APIs","SQL Server","Flutter integrations"]'>Python &amp; Django</span><span class="caret" aria-hidden="true"></span>
+                    </p>
+                    <p class="hero__bio reveal">
+                        Information Technology student at University of Transport Ho Chi Minh City. I build backend
+                        services with Python, Django and SQL Server, and turn data from apps, cameras and forms into
+                        concrete database operations.
+                    </p>
+                    <div class="hero__actions reveal">
+                        <a href="#projects" class="btn btn--primary">View projects <i class="fas fa-arrow-right"></i></a>
+                        <a href="mailto:hoaianle14102005@gmail.com" class="btn btn--ghost"><i
+                                class="fas fa-envelope"></i> Email me</a>
+                    </div>
+                    <div class="hero__socials reveal">
+                        <a href="https://github.com/hoaian1377" target="_blank" rel="noopener" aria-label="GitHub"
+                            class="icon-btn"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/%C3%A2n-ho%C3%A0i-3b2aaa32a/" target="_blank"
+                            rel="noopener" aria-label="LinkedIn" class="icon-btn"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:hoaianle14102005@gmail.com" aria-label="Email" class="icon-btn"><i
+                                class="fas fa-envelope"></i></a>
+                        <span class="hero__location"><i class="fas fa-location-dot"></i> Ho Chi Minh City,
+                            Vietnam</span>
+                    </div>
+                </div>
+
+                <!-- Terminal -->
+                <div class="hero__visual reveal">
+                    <div class="terminal spotlight">
+                        <div class="terminal__bar">
+                            <span class="dot dot--r"></span><span class="dot dot--y"></span><span
+                                class="dot dot--g"></span>
+                            <span class="terminal__title">~/projects — zsh</span>
+                        </div>
+                        <div class="terminal__body" id="terminal">
+                            <p class="t-line t-cmd" data-type="cmd"><span class="t-prompt">❯</span> <span
+                                    class="t-text">python manage.py runserver</span></p>
+                            <p class="t-line t-out t-muted">Starting development server at http://127.0.0.1:8000/</p>
+                            <p class="t-line t-cmd" data-type="cmd"><span class="t-prompt">❯</span> <span
+                                    class="t-text">POST /api/medication/appointment/create/</span></p>
+                            <p class="t-line t-out"><span class="t-ok">201</span> Created</p>
+                            <p class="t-line t-out"><span class="t-arrow">↳</span> checklist item added for the elder</p>
+                            <p class="t-line t-out"><span class="t-arrow">↳</span> linked caregivers notified</p>
+                            <p class="t-line t-cmd" data-type="cmd"><span class="t-prompt">❯</span> <span
+                                    class="t-text">python run_serial_listener.py</span></p>
+                            <p class="t-line t-out"><span class="t-arrow">↳</span> Proteus ⇄ Django bridge ready</p>
+                            <p class="t-line t-out"><span class="t-arrow">↳</span> waiting for gate events<span
+                                    class="t-cursor">▋</span></p>
+                        </div>
+                    </div>
+                    <div class="float-chips">
+                        <div class="float-chip float-chip--1"><i class="fab fa-python"></i> Python</div>
+                        <div class="float-chip float-chip--2"><i class="fas fa-database"></i> SQL Server</div>
+                        <div class="float-chip float-chip--3"><i class="fas fa-plug"></i> REST API</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech marquee -->
+            <div class="marquee" aria-label="Technologies">
+                <div class="marquee__track">
+                    <span>Python</span><span>Django</span><span>Django REST Framework</span><span>SQL
+                        Server</span><span>PostgreSQL</span><span>Django ORM</span><span>Flutter</span><span>OpenCV</span><span>EasyOCR</span><span>pySerial</span><span>Docker</span><span>Git</span>
+                    <span aria-hidden="true">Python</span><span aria-hidden="true">Django</span><span
+                        aria-hidden="true">Django REST Framework</span><span aria-hidden="true">SQL Server</span><span
+                        aria-hidden="true">PostgreSQL</span><span aria-hidden="true">Django ORM</span><span
+                        aria-hidden="true">Flutter</span><span aria-hidden="true">OpenCV</span><span
+                        aria-hidden="true">EasyOCR</span><span aria-hidden="true">pySerial</span><span
+                        aria-hidden="true">Docker</span><span aria-hidden="true">Git</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STATS ============ -->
+        <section class="stats">
+            <div class="container stats__grid">
+                <div class="stat reveal">
+                    <span class="stat__num" data-count="3">3</span>
+                    <span class="stat__label">Team projects with backend work</span>
+                </div>
+                <div class="stat reveal">
+                    <span class="stat__num" data-count="12">12</span>
+                    <span class="stat__label">REST endpoints in Elder Care medication API</span>
+                </div>
+                <div class="stat reveal">
+                    <span class="stat__num" data-count="11">11</span>
+                    <span class="stat__label">Automated Django tests written</span>
+                </div>
+                <div class="stat reveal">
+                    <span class="stat__num" data-count="3.34" data-decimals="2">3.34</span>
+                    <span class="stat__label">GPA / 4.0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow">01 · About</span>
+                    <h2 class="section__title">Backend-minded, <span class="gradient-text">detail-driven.</span></h2>
+                </div>
+
+                <div class="about">
+                    <div class="about__text reveal">
+                        <p>I enjoy the part of software that users never see but always feel: the API that returns
+                            the right data, the transaction that keeps stock correct, the fee that is calculated
+                            properly even when a booking crosses midnight.</p>
+                        <p>Across three team projects I worked mainly on Django backends backed by SQL Server, and
+                            connected them to a Flutter app, a camera with license plate recognition, and a Proteus
+                            hardware simulation.</p>
+                        <p class="about__goal"><i class="fas fa-bullseye"></i> <span><strong>Goal:</strong> start as a
+                                Python/Django backend developer and grow into an engineer who designs reliable REST
+                                APIs and data models.</span></p>
+
+                        <div class="hobbies">
+                            <span class="hobbies__label">Off the keyboard</span>
+                            <span class="chip"><i class="fas fa-volleyball"></i> Volleyball</span>
+                            <span class="chip"><i class="fas fa-futbol"></i> Football</span>
+                            <span class="chip"><i class="fas fa-gamepad"></i> Gaming</span>
+                            <span class="chip"><i class="fas fa-mug-hot"></i> Recharging</span>
+                        </div>
+                    </div>
+
+                    <div class="about__cards">
+                        <div class="card edu-card spotlight reveal">
+                            <div class="edu-card__icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <span class="edu-card__period">09/2023 — Present</span>
+                                <h3 class="edu-card__school">University of Transport Ho Chi Minh City</h3>
+                                <p class="edu-card__major">Information Technology</p>
+                                <div class="edu-card__gpa">
+                                    <span>GPA</span>
+                                    <div class="gpa-bar"><span style="--w: 83.5%"></span></div>
+                                    <strong>3.34 / 4.0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card info-card spotlight reveal">
+                            <ul class="info-list">
+                                <li><i class="fas fa-user"></i><span>Full name</span><strong>Lê Hoài Ân</strong></li>
+                                <li><i class="fas fa-cake-candles"></i><span>Born</span><strong>14/10/2005</strong></li>
+                                <li><i class="fas fa-location-dot"></i><span>Based in</span><strong>Ho Chi Minh
+                                        City</strong></li>
+                                <li><i class="fas fa-code-branch"></i><span>Focus</span><strong>Backend · Python/Django</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow">02 · Skills</span>
+                    <h2 class="section__title">The toolkit I <span class="gradient-text">ship with.</span></h2>
+                </div>
+
+                <div class="bento">
+                    <article class="card bento__item bento__item--wide spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-server"></i></span>
+                            <h3>Backend Development</h3>
+                        </div>
+                        <p class="bento__desc">Where I spend most of my time: REST endpoints, business logic and
+                            admin tooling.</p>
+                        <div class="tags">
+                            <span class="tag tag--hl">Django</span>
+                            <span class="tag tag--hl">Django REST Framework</span>
+                            <span class="tag">REST API design</span>
+                            <span class="tag">Django Admin</span>
+                            <span class="tag">Django TestCase</span>
+                        </div>
+                    </article>
+
+                    <article class="card bento__item spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-code"></i></span>
+                            <h3>Languages</h3>
+                        </div>
+                        <div class="tags">
+                            <span class="tag tag--hl">Python</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">Dart</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </article>
+
+                    <article class="card bento__item spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-database"></i></span>
+                            <h3>Databases</h3>
+                        </div>
+                        <div class="tags">
+                            <span class="tag tag--hl">Microsoft SQL Server</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Django ORM</span>
+                            <span class="tag">ERD design</span>
+                        </div>
+                    </article>
+
+                    <article class="card bento__item spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-mobile-screen"></i></span>
+                            <h3>Integrations</h3>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Flutter</span>
+                            <span class="tag">OpenCV</span>
+                            <span class="tag">EasyOCR</span>
+                            <span class="tag">OCR.space</span>
+                            <span class="tag">pySerial</span>
+                        </div>
+                    </article>
+
+                    <article class="card bento__item spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-screwdriver-wrench"></i></span>
+                            <h3>Tools</h3>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub</span>
+                            <span class="tag">pgAdmin</span>
+                            <span class="tag">VS Code</span>
+                            <span class="tag">Antigravity</span>
+                            <span class="tag">Codex</span>
+                        </div>
+                    </article>
+
+                    <article class="card bento__item bento__item--wide spotlight reveal">
+                        <div class="bento__head">
+                            <span class="bento__icon"><i class="fas fa-people-group"></i></span>
+                            <h3>Soft Skills</h3>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Problem-Solving</span>
+                            <span class="tag">Analytical Thinking</span>
+                            <span class="tag">Debugging</span>
+                            <span class="tag">Teamwork &amp; Collaboration</span>
+                            <span class="tag">Adaptability</span>
+                            <span class="tag">Communication</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow">03 · Projects</span>
+                    <h2 class="section__title">Contributions to <span class="gradient-text">team projects.</span></h2>
+                    <p class="section__sub">What I built inside each team, and how the main flow works.</p>
+                </div>
+
+                <!-- Project 01 -->
+                <article class="project card spotlight reveal">
+                    <div class="project__top">
+                        <span class="project__index">01</span>
+                        <div class="project__titles">
+                            <h3 class="project__name">Elder Care App <span class="project__alias">CareLink</span></h3>
+                            <p class="project__meta"><i class="far fa-calendar"></i> May — Jul 2026 <span
+                                    class="dot-sep"></span> Backend Developer <span class="dot-sep"></span> Team
+                                project</p>
+                        </div>
+                        <a href="https://github.com/hoaian1377/health_monitoring" target="_blank" rel="noopener"
+                            class="btn btn--sm btn--ghost project__link"><i class="fab fa-github"></i> Source</a>
+                    </div>
+
+                    <div class="project__body">
+                        <ul class="project__list">
+                            <li>Built APIs for caregivers to manage each person's medication schedule, appointments
+                                and medical records. Used Flutter's ChangeNotifier to keep the selected profile
+                                consistent across screens.</li>
+                            <li>Integrated OCR.space to read prescription photos and built a Flutter form for
+                                caregivers to review and select medications before saving them.</li>
+                            <li>Added follow-up appointments to the older adult's checklist automatically and
+                                notified each linked caregiver through the app.</li>
+                            <li>Grouped notifications by month with Django ORM and built a six-month activity chart
+                                for administrators.</li>
+                        </ul>
+
+                        <div class="project__side">
+                            <span class="flow__label">How the appointment flow works</span>
+                            <ol class="flow">
+                                <li><i class="fas fa-calendar-plus"></i> Caregiver saves an appointment</li>
+                                <li><i class="fas fa-list-check"></i> Checklist item created for the elder</li>
+                                <li><i class="fas fa-bell"></i> Every linked caregiver is notified</li>
+                            </ol>
+                            <div class="tags">
+                                <span class="tag tag--hl">Django REST Framework</span>
+                                <span class="tag">Flutter</span>
+                                <span class="tag">SQL Server</span>
+                                <span class="tag">OCR.space</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 02 -->
+                <article class="project card spotlight reveal">
+                    <div class="project__top">
+                        <span class="project__index">02</span>
+                        <div class="project__titles">
+                            <h3 class="project__name">Parking Management System</h3>
+                            <p class="project__meta"><i class="far fa-calendar"></i> Mar — Apr 2025 &amp; May 2026
+                                <span class="dot-sep"></span> Backend Developer <span class="dot-sep"></span> Team
+                                project
+                            </p>
+                        </div>
+                        <a href="https://github.com/hoaian1377/parking_management_system" target="_blank"
+                            rel="noopener" class="btn btn--sm btn--ghost project__link"><i class="fab fa-github"></i>
+                            Source</a>
+                    </div>
+
+                    <div class="project__body">
+                        <ul class="project__list">
+                            <li>Streamed live video with OpenCV and used EasyOCR to read license plates from
+                                snapshots.</li>
+                            <li>Matched plates to open parking sessions at exit, calculated fees by vehicle type and
+                                hours parked, issued invoices and marked spaces as available.</li>
+                            <li>Built Django endpoints to receive entry and exit signals and send gate commands to a
+                                Proteus simulation through a Python serial interface.</li>
+                            <li>Built a dashboard for drivers to locate vehicles, check estimated fees and request
+                                monthly passes.</li>
+                        </ul>
+
+                        <div class="project__side">
+                            <span class="flow__label">How a vehicle exits</span>
+                            <ol class="flow">
+                                <li><i class="fas fa-video"></i> Live camera feed, snapshot on trigger</li>
+                                <li><i class="fas fa-font"></i> EasyOCR reads the plate</li>
+                                <li><i class="fas fa-receipt"></i> Session matched, fee &amp; invoice issued</li>
+                                <li><i class="fas fa-door-open"></i> Gate command sent over serial</li>
+                            </ol>
+                            <div class="tags">
+                                <span class="tag tag--hl">Django</span>
+                                <span class="tag">OpenCV</span>
+                                <span class="tag">EasyOCR</span>
+                                <span class="tag">pySerial</span>
+                                <span class="tag">Proteus</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 03 -->
+                <article class="project card spotlight reveal">
+                    <div class="project__top">
+                        <span class="project__index">03</span>
+                        <div class="project__titles">
+                            <h3 class="project__name">Badminton Court Booking &amp; Equipment Store</h3>
+                            <p class="project__meta"><i class="far fa-calendar"></i> Nov 2024 — Feb 2025 <span
+                                    class="dot-sep"></span> Backend Developer <span class="dot-sep"></span> Team
+                                project</p>
+                        </div>
+                        <a href="https://github.com/hoaian1377/WebBookingBadminton" target="_blank" rel="noopener"
+                            class="btn btn--sm btn--ghost project__link"><i class="fab fa-github"></i> Source</a>
+                    </div>
+
+                    <div class="project__body">
+                        <ul class="project__list">
+                            <li>Built hourly court booking and handled overnight sessions when calculating fees in
+                                booking history. Generated QR codes containing the court name and rental fee.</li>
+                            <li>Validated stock, generated invoices and updated inventory at checkout. Added an
+                                invoice status check to prevent repeated cancellation requests from restoring stock
+                                twice.</li>
+                            <li>Built a review form for signed-in customers to leave comments and rate products from
+                                1 to 5 stars.</li>
+                            <li>Configured Django Admin for 7 models covering courts, reservations, products,
+                                customers, accounts, invoices and invoice items.</li>
+                            <li>Wrote 11 Django tests for accounts, products, cart operations, bookings and
+                                cancellations.</li>
+                        </ul>
+
+                        <div class="project__side">
+                            <span class="flow__label">How checkout &amp; cancellation work</span>
+                            <ol class="flow">
+                                <li><i class="fas fa-cart-shopping"></i> Stock validated at checkout</li>
+                                <li><i class="fas fa-file-invoice"></i> Invoice created, inventory updated</li>
+                                <li><i class="fas fa-rotate-left"></i> Cancel checks status, restores stock once</li>
+                            </ol>
+                            <div class="tags">
+                                <span class="tag tag--hl">Django</span>
+                                <span class="tag">SQL Server</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Django TestCase</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Other projects -->
+                <div class="others">
+                    <h3 class="others__title reveal"><i class="fas fa-chart-pie"></i> Other projects · Data analysis
+                    </h3>
+                    <div class="others__grid">
+                        <a class="card mini spotlight reveal"
+                            href="https://github.com/hoaian1377/E-commerce-Rating-Analysis" target="_blank"
+                            rel="noopener">
+                            <div class="mini__top">
+                                <span class="mini__icon"><i class="fas fa-star-half-stroke"></i></span>
+                                <i class="fas fa-arrow-up-right-from-square mini__ext"></i>
+                            </div>
+                            <h4>E-commerce Rating Analysis</h4>
+                            <p>Cleaned and merged three raw JSON datasets into 130,000+ records, explored five years
+                                of ratings in Python and built a Power BI dashboard for rating trends.</p>
+                            <div class="tags tags--sm">
+                                <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Power
+                                    BI</span><span class="tag">DAX</span>
+                            </div>
+                        </a>
+                        <a class="card mini spotlight reveal"
+                            href="https://github.com/hoaian1377/E-commerce-Sales-Analysis" target="_blank"
+                            rel="noopener">
+                            <div class="mini__top">
+                                <span class="mini__icon"><i class="fas fa-chart-line"></i></span>
+                                <i class="fas fa-arrow-up-right-from-square mini__ext"></i>
+                            </div>
+                            <h4>E-commerce Sales Analysis</h4>
+                            <p>Cleaned 2,000+ sales transactions, derived revenue after discounts and time fields,
+                                and calculated revenue, orders and average order value by region and category.</p>
+                            <div class="tags tags--sm">
+                                <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Data
+                                    Cleaning</span><span class="tag">KPIs</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact card reveal">
+                    <div class="contact__glow" aria-hidden="true"></div>
+                    <div class="contact__info">
+                        <span class="eyebrow">04 · Contact</span>
+                        <h2 class="section__title">Let's build something <span class="gradient-text">reliable.</span>
+                        </h2>
+                        <p class="contact__lead">I'm looking for backend developer internship and fresher
+                            opportunities. If you have a role or a question, my inbox is open.</p>
+
+                        <div class="contact__email">
+                            <i class="fas fa-envelope"></i>
+                            <span id="emailText">hoaianle14102005@gmail.com</span>
+                            <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email">
+                                <i class="far fa-copy"></i><span>Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="contact__links">
+                            <a href="https://github.com/hoaian1377" target="_blank" rel="noopener"
+                                class="contact__link"><i class="fab fa-github"></i> github.com/hoaian1377</a>
+                            <a href="https://www.linkedin.com/in/%C3%A2n-ho%C3%A0i-3b2aaa32a/" target="_blank"
+                                rel="noopener" class="contact__link"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <form class="contact__form" id="contactForm" novalidate>
+                        <div class="field">
+                            <input type="text" id="cName" name="name" placeholder=" " required>
+                            <label for="cName">Your name</label>
+                        </div>
+                        <div class="field">
+                            <input type="email" id="cEmail" name="email" placeholder=" " required>
+                            <label for="cEmail">Your email</label>
+                        </div>
+                        <div class="field">
+                            <textarea id="cMsg" name="message" rows="4" placeholder=" " required></textarea>
+                            <label for="cMsg">Message</label>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block">Send message <i
+                                class="fas fa-paper-plane"></i></button>
+                        <p class="form-note" id="formNote">Opens your email app with the message ready to send.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span>© <span id="year">2026</span> Lê Hoài Ân</span>
+            <span class="footer__made">Built with HTML, CSS &amp; vanilla JS</span>
+            <a href="#home" class="footer__top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
         </div>
-
-        <div class="glass-card contact-card" style="margin-bottom: 50px;">
-            <div class="contact-info">
-                <h2>Basic <span class="highlight">Info</span></h2>
-                <ul class="cv-bullets" style="margin-top: 20px;">
-                    <li><i class="fas fa-user"></i> <span><strong>Full name:</strong> Lê Hoài Ân</span></li>
-                    <li><i class="fas fa-birthday-cake"></i> <span><strong>Date of birth:</strong> 14/10/2005</span></li>
-                    <li><i class="fas fa-graduation-cap"></i> <span><strong>University:</strong> University of Transport Ho Chi Minh City</span></li>
-                    <li><i class="fas fa-book"></i> <span><strong>Major:</strong> Information Technology (09/2023 – Present)</span></li>
-                    <li><i class="fas fa-award"></i> <span><strong>GPA:</strong> 3.34 / 4.0</span></li>
-                </ul>
-
-                <h3 style="margin-top: 30px; margin-bottom: 15px; font-family: 'Outfit', sans-serif;"><i
-                        class="fas fa-bullseye highlight"></i> Career Goal</h3>
-                <p>Start as a Python/Django backend developer (intern or fresher) and grow into an engineer who
-                    designs reliable REST APIs and data models, connecting data from apps, cameras and forms to
-                    concrete database operations.</p>
-            </div>
-            <div class="contact-info" style="background: rgba(0, 0, 0, 0.4);">
-                <h2>Hob<span class="highlight">bies</span></h2>
-                <p>Balancing sport, play and rest keeps me energized.</p>
-                <ul class="cv-bullets" style="margin-top: 20px;">
-                    <li><i class="fas fa-volleyball-ball"></i> Volleyball</li>
-                    <li><i class="fas fa-futbol"></i> Football</li>
-                    <li><i class="fas fa-gamepad"></i> Gaming</li>
-                    <li><i class="fas fa-bed"></i> Resting &amp; recharging</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills-section" id="skills">
-        <div class="section-header">
-            <h2>My <span class="highlight">Toolkit</span> &amp; Skills</h2>
-            <p>The stack I use to build and ship backend services.</p>
-        </div>
-
-        <div class="skills-container">
-            <div class="skill-category glass-card">
-                <h3><i class="fas fa-code"></i> Languages</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">Dart</span>
-                    <span class="skill-tag">JavaScript</span>
-                </div>
-            </div>
-
-            <div class="skill-category glass-card">
-                <h3><i class="fas fa-server"></i> Development</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Django</span>
-                    <span class="skill-tag">Django REST Framework</span>
-                    <span class="skill-tag">REST API Design</span>
-                    <span class="skill-tag">Flutter</span>
-                </div>
-            </div>
-
-            <div class="skill-category glass-card">
-                <h3><i class="fas fa-database"></i> Databases</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">PostgreSQL</span>
-                    <span class="skill-tag">Microsoft SQL Server</span>
-                    <span class="skill-tag">Django ORM</span>
-                    <span class="skill-tag">ERD Design</span>
-                </div>
-            </div>
-
-            <div class="skill-category glass-card">
-                <h3><i class="fas fa-tools"></i> Tools</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">GitHub</span>
-                    <span class="skill-tag">pgAdmin</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">Antigravity</span>
-                    <span class="skill-tag">Codex</span>
-                </div>
-            </div>
-
-            <div class="skill-category glass-card">
-                <h3><i class="fas fa-users"></i> Soft Skills</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Problem-Solving</span>
-                    <span class="skill-tag">Analytical Thinking</span>
-                    <span class="skill-tag">Debugging</span>
-                    <span class="skill-tag">Teamwork &amp; Collaboration</span>
-                    <span class="skill-tag">Adaptability</span>
-                    <span class="skill-tag">Communication</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Projects Section (mirrors CV: Contributions to Team Projects) -->
-    <section class="projects-section featured-projects" id="projects">
-        <div class="section-header">
-            <h2>Team <span class="highlight">Projects</span></h2>
-            <p>My backend contributions to three team projects.</p>
-        </div>
-
-        <div class="featured-grid">
-            <!-- Project 1: Elder Care App -->
-            <div class="cv-project-card glass-card fade-in">
-                <div class="cv-project-header">
-                    <div class="title-wrap">
-                        <h3>Elder Care App (CareLink)</h3>
-                        <span class="role">Backend Developer • Team project • May – Jul 2026</span>
-                    </div>
-                    <a href="https://github.com/hoaian1377/health_monitoring" target="_blank"
-                        class="github-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-
-                <div class="cv-project-body">
-                    <ul class="cv-bullets">
-                        <li><i class="fas fa-calendar-check"></i> <span><strong>Care APIs:</strong> Built APIs for
-                            caregivers to manage each person's medication schedule, appointments and medical records.
-                            Used Flutter's ChangeNotifier to keep the selected profile consistent across screens.</span></li>
-                        <li><i class="fas fa-file-prescription"></i> <span><strong>Prescription OCR:</strong> Integrated
-                            OCR.space to read prescription photos and built a Flutter form for caregivers to review and
-                            select medications before saving them.</span></li>
-                        <li><i class="fas fa-bell"></i> <span><strong>Follow-ups &amp; alerts:</strong> Added follow-up
-                            appointments to the older adult's checklist automatically and notified each linked
-                            caregiver through the app.</span></li>
-                        <li><i class="fas fa-chart-column"></i> <span><strong>Admin analytics:</strong> Grouped
-                            notifications by month with Django ORM and built a six-month activity chart for
-                            administrators.</span></li>
-                    </ul>
-                    <div class="cv-impact">
-                        <h4><i class="fas fa-bolt highlight"></i> Highlight</h4>
-                        <p>One end-to-end flow: saving an appointment creates the checklist item for the older adult
-                            and a notification for every linked caregiver, without manual steps.</p>
-                    </div>
-                    <div class="project-tech cv-tech">
-                        <span>Django REST Framework</span><span>Flutter</span><span>SQL Server</span><span>OCR.space</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2: Parking Management System -->
-            <div class="cv-project-card glass-card fade-in">
-                <div class="cv-project-header">
-                    <div class="title-wrap">
-                        <h3>Parking Management System</h3>
-                        <span class="role">Backend Developer • Team project • Mar – Apr 2025 and May 2026</span>
-                    </div>
-                    <a href="https://github.com/hoaian1377/parking_management_system" target="_blank"
-                        class="github-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-
-                <div class="cv-project-body">
-                    <ul class="cv-bullets">
-                        <li><i class="fas fa-video"></i> <span><strong>Plate recognition:</strong> Streamed live video
-                            with OpenCV and used EasyOCR to read license plates from snapshots.</span></li>
-                        <li><i class="fas fa-receipt"></i> <span><strong>Exit &amp; billing:</strong> Matched plates to
-                            open parking sessions at exit, calculated fees by vehicle type and hours parked, issued
-                            invoices and marked spaces as available.</span></li>
-                        <li><i class="fas fa-microchip"></i> <span><strong>Hardware bridge:</strong> Built Django
-                            endpoints to receive entry and exit signals and send gate commands to a Proteus simulation
-                            through a Python serial interface.</span></li>
-                        <li><i class="fas fa-car"></i> <span><strong>Driver dashboard:</strong> Built a dashboard for
-                            drivers to locate vehicles, check estimated fees and request monthly passes.</span></li>
-                    </ul>
-                    <div class="cv-impact">
-                        <h4><i class="fas fa-bolt highlight"></i> Highlight</h4>
-                        <p>Camera streaming is kept separate from plate reading, so the live feed stays responsive
-                            while OCR runs and the barrier only receives a command after the session is resolved.</p>
-                    </div>
-                    <div class="project-tech cv-tech">
-                        <span>Django</span><span>OpenCV</span><span>EasyOCR</span><span>pySerial</span><span>Proteus</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3: Badminton Court Booking & Equipment Store -->
-            <div class="cv-project-card glass-card fade-in">
-                <div class="cv-project-header">
-                    <div class="title-wrap">
-                        <h3>Badminton Court Booking &amp; Equipment Store</h3>
-                        <span class="role">Backend Developer • Team project • Nov 2024 – Feb 2025</span>
-                    </div>
-                    <a href="https://github.com/hoaian1377/WebBookingBadminton" target="_blank"
-                        class="github-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-
-                <div class="cv-project-body">
-                    <ul class="cv-bullets">
-                        <li><i class="fas fa-clock"></i> <span><strong>Court booking:</strong> Built hourly court
-                            booking and handled overnight sessions when calculating fees in booking history. Generated
-                            QR codes containing the court name and rental fee.</span></li>
-                        <li><i class="fas fa-boxes-stacked"></i> <span><strong>Checkout &amp; inventory:</strong>
-                            Validated stock, generated invoices and updated inventory at checkout. Added an invoice
-                            status check to prevent repeated cancellation requests from restoring stock twice.</span></li>
-                        <li><i class="fas fa-star"></i> <span><strong>Reviews:</strong> Built a review form for
-                            signed-in customers to leave comments and rate products from 1 to 5 stars.</span></li>
-                        <li><i class="fas fa-user-shield"></i> <span><strong>Admin:</strong> Configured Django Admin for
-                            7 models covering courts, reservations, products, customers, accounts, invoices and invoice
-                            items.</span></li>
-                        <li><i class="fas fa-vial"></i> <span><strong>Testing:</strong> Wrote 11 Django tests for
-                            accounts, products, cart operations, bookings and cancellations.</span></li>
-                    </ul>
-                    <div class="cv-impact">
-                        <h4><i class="fas fa-bolt highlight"></i> Highlight</h4>
-                        <p>A booking from 23:00 to 01:00 is billed as two hours, and cancelling an order twice never
-                            puts the same items back into stock twice.</p>
-                    </div>
-                    <div class="project-tech cv-tech">
-                        <span>Django</span><span>SQL Server</span><span>JavaScript</span><span>Django TestCase</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Other Projects (data analysis side projects) -->
-        <div class="section-header" style="margin-top: 60px;">
-            <h2>Other <span class="highlight">Projects</span></h2>
-            <p>Data analysis side projects with Python and SQL.</p>
-        </div>
-
-        <div class="projects-grid">
-            <div class="project-card glass-card">
-                <div class="project-header">
-                    <i class="fas fa-star-half-stroke project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/hoaian1377/E-commerce-Rating-Analysis" target="_blank"
-                            aria-label="E-commerce Rating Analysis on GitHub"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">E-commerce Rating Analysis</h3>
-                <p class="project-desc">Cleaned and merged three raw JSON datasets (customers, products, ratings) into
-                    130,000+ records, explored five years of rating data in Python and built a Power BI dashboard
-                    for monthly and yearly rating trends.</p>
-                <div class="project-tech">
-                    <span>Python</span><span>Pandas</span><span>Power BI</span><span>DAX</span>
-                </div>
-            </div>
-
-            <div class="project-card glass-card">
-                <div class="project-header">
-                    <i class="fas fa-chart-line project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/hoaian1377/E-commerce-Sales-Analysis" target="_blank"
-                            aria-label="E-commerce Sales Analysis on GitHub"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">E-commerce Sales Analysis</h3>
-                <p class="project-desc">Cleaned 2,000+ sales transactions, derived revenue after discounts plus month
-                    and quarter fields, and calculated revenue, order count and average order value across regions
-                    and product categories.</p>
-                <div class="project-tech">
-                    <span>Python</span><span>Pandas</span><span>Data Cleaning</span><span>KPIs</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-        <div class="glass-card contact-card">
-            <div class="contact-info">
-                <h2>Let's <span class="highlight">Connect!</span></h2>
-                <p>I'm open to backend developer internship and fresher opportunities. Feel free to reach out with
-                    any questions or opportunities.</p>
-
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>hoaianle14102005@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <a href="https://github.com/hoaian1377" target="_blank">github.com/hoaian1377</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Ho Chi Minh City, Vietnam</span>
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form">
-                <form action="#" method="POST">
-                    <div class="form-group">
-                        <input type="text" placeholder="Your name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Your email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea rows="4" placeholder="Your message..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn primary-btn w-100">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Lê Hoài Ân. Built with HTML, CSS &amp; JavaScript.</p>
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
