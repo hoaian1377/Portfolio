@@ -656,10 +656,6 @@ section {
     color: var(--text-muted);
     font-size: 0.95rem;
     margin-bottom: 25px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .project-tech {
